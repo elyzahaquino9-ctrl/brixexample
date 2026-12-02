@@ -214,11 +214,37 @@
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
   </style>
+  <link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
+<body class="products-page">
+  <div class="announcement-bar" role="region" aria-label="Store announcements">
+    <div class="announcement-track">
+      <div class="announcement-group">
+        <span class="announcement-item">AVAILABLE NOW — CITY OF CHOI</span>
+        <span class="announcement-item">LIMITED RELEASE — DON'T TELL MAMA ABOUT NO RULES</span>
+        <span class="announcement-item">NEW COLLECTION — SHOP THE LATEST DROP</span>
+      </div>
+      <div class="announcement-group" aria-hidden="true">
+        <span class="announcement-item">AVAILABLE NOW — CITY OF CHOI</span>
+        <span class="announcement-item">LIMITED RELEASE — DON'T TELL MAMA ABOUT NO RULES</span>
+        <span class="announcement-item">NEW COLLECTION — SHOP THE LATEST DROP</span>
+      </div>
+    </div>
+  </div>
+  <dialog class="welcome-dialog" id="welcome-dialog" aria-labelledby="welcome-title">
+    <div class="welcome-dialog-inner">
+      <button class="welcome-close" type="button" aria-label="Close welcome message">×</button>
+      <p class="welcome-mark">NO RULES / PHILIPPINES</p>
+      <h2 id="welcome-title">Live without limits.</h2>
+      <p class="welcome-copy">Moto and streetwear. Made for the ride and the everyday.</p>
+      <a class="welcome-cta" href="#collection">Explore products <span aria-hidden="true">↗</span></a>
+      <p class="welcome-footnote">Make your own way · Explore the latest drop</p>
+    </div>
+  </dialog>
   <header class="site-header">
     <a class="wordmark" href="index.html" aria-label="NO RULES home"><span class="wordmark-mark" aria-hidden="true">◢</span> NO RULES</a>
-    <nav class="nav-pill" data-active="drop" aria-label="Main navigation">
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span></button>
+    <nav class="nav-pill" id="primary-navigation" data-active="drop" aria-label="Main navigation">
       <span class="nav-indicator" aria-hidden="true"></span>
       <a href="index.html" data-nav="home">Home</a>
       <a class="active" href="products.html#collection" data-nav="drop" aria-current="page">Product</a>
@@ -239,11 +265,11 @@
       </div>
       <div class="intro-side">
         <p class="eyebrow">TWO COLLECTIONS / FOUR PIECES</p>
-        <p>Graphic-led streetwear for the ones who choose their own direction. Find your piece, pick your size, and make your own way.</p>
+        <p>Moto and streetwear. Made for the ride and the everyday. Find your piece, choose your size, and make your own way.</p>
+        <div class="intro-index"><span>NO RULES / ORIGINALS</span><span>Digos, Philippines · Est. 2021</span></div>
       </div>
     </section>
 
-    <div class="intro-index"><span>Independent streetwear</span><span>Philippines · 2025</span></div>
     <figure class="collection-banner">
       <img src="assets/no-rules-product-banner.png" alt="NO RULES wordmark and Live Without Limits slogan on a textured monochrome background" fetchpriority="high">
       <figcaption class="banner-caption"><strong>Make your own way.</strong><span>City of Choi × Don't Tell Mama</span></figcaption>
@@ -252,26 +278,40 @@
     <section id="collection" aria-labelledby="collection-title">
       <div class="collection-heading">
         <div><p class="eyebrow">THE CURRENT COLLECTION</p><h2 id="collection-title">Choose your own rules.</h2></div>
-        <span>01 — 04 / SELECT A SIZE TO BEGIN</span>
+        <span>04 AVAILABLE / 06 COMING SOON</span>
       </div>
 
+      <div class="catalog-tools" aria-label="Product catalog controls">
+        <label class="catalog-search"><span>Search the collection</span><input id="catalog-search" type="search" placeholder="Search products" autocomplete="off"></label>
+        <label class="catalog-filter"><span>Collection</span><select id="collection-filter"><option value="">All collections</option><option value="city-choi">City of Choi</option><option value="dont-tell-mama">Don't Tell Mama</option></select></label>
+        <label class="catalog-filter"><span>Style</span><select id="style-filter"><option value="">All pieces</option><option value="tee">T-shirts</option><option value="long-sleeve">Long sleeves</option></select></label>
+        <label class="catalog-filter"><span>Sort by</span><select id="sort-products"><option value="featured">Featured</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="name">Name</option></select></label>
+        <button class="filter-reset" id="reset-filters" type="button">Reset</button>
+      </div>
+      <p class="catalog-status" aria-live="polite"><span id="results-count">4 pieces available</span><span id="saved-count"></span></p>
       <div class="product-grid">
-        <article class="product-card" data-product="CITY OF CHOI / Graphic Tee" data-available="S,L,XL,2XL,3XL">
-          <div class="product-image"><img src="assets/city-choi-tee.png" alt="City of Choi black graphic short-sleeve tee" loading="lazy"><span class="product-tag">CITY OF CHOI</span><span class="product-no">NR / 001</span></div>
-          <div class="product-info"><div class="product-title-line"><h3>Graphic Tee</h3><span class="product-code">NR—001</span></div><p class="product-subtitle">Short sleeve · City of Choi</p><div class="size-label">Choose size</div><div class="size-options" aria-label="Available sizes"></div><button class="add-button" type="button" disabled><span>Select a size</span><span aria-hidden="true">+</span></button></div>
+        <article class="product-card" data-product="CITY OF CHOI / Graphic Tee" data-collection="city-choi" data-style="tee" data-available="S,L,XL,2XL,3XL,4XL">
+          <div class="product-image"><img src="assets/city-choi-tee.png" alt="City of Choi black graphic short-sleeve tee" loading="lazy"><img class="product-image-alt" src="assets/city-choi-model.png" alt="City of Choi jersey modeled from the back" loading="lazy"><span class="product-tag">CITY OF CHOI</span><span class="product-no">NR / 001</span><button class="wishlist-button" type="button" aria-label="Save City of Choi Graphic Tee" aria-pressed="false">♡</button></div>
+          <div class="product-info"><div class="product-title-line"><h3>Graphic Tee</h3><span class="product-code">NR—001</span></div><p class="product-subtitle">Short sleeve · City of Choi</p><p class="product-price" aria-live="polite"></p><div class="size-label">Choose size</div><div class="size-options" aria-label="Available sizes"></div><button class="add-button" type="button" disabled><span>Select a size</span><span aria-hidden="true">+</span></button><button class="quick-view-button" type="button">View details ↗</button></div>
         </article>
-        <article class="product-card" data-product="CITY OF CHOI / Long Sleeve" data-available="XS,S,M,L,XL,2XL,3XL">
-          <div class="product-image"><img src="assets/city-choi-long-sleeve.png" alt="City of Choi black graphic long-sleeve shirt" loading="lazy"><span class="product-tag">CITY OF CHOI</span><span class="product-no">NR / 002</span></div>
-          <div class="product-info"><div class="product-title-line"><h3>Long Sleeve</h3><span class="product-code">NR—002</span></div><p class="product-subtitle">Long sleeve · City of Choi</p><div class="size-label">Choose size</div><div class="size-options" aria-label="Available sizes"></div><button class="add-button" type="button" disabled><span>Select a size</span><span aria-hidden="true">+</span></button></div>
+        <article class="product-card" data-product="CITY OF CHOI / Long Sleeve" data-collection="city-choi" data-style="long-sleeve" data-available="XS,S,M,L,XL,2XL,3XL">
+          <div class="product-image"><img src="assets/city-choi-long-sleeve.png" alt="City of Choi black graphic long-sleeve shirt" loading="lazy"><span class="product-tag">CITY OF CHOI</span><span class="product-no">NR / 002</span><button class="wishlist-button" type="button" aria-label="Save City of Choi Long Sleeve" aria-pressed="false">♡</button></div>
+          <div class="product-info"><div class="product-title-line"><h3>Long Sleeve</h3><span class="product-code">NR—002</span></div><p class="product-subtitle">Long sleeve · City of Choi</p><p class="product-price" aria-live="polite"></p><div class="size-label">Choose size</div><div class="size-options" aria-label="Available sizes"></div><button class="add-button" type="button" disabled><span>Select a size</span><span aria-hidden="true">+</span></button><button class="quick-view-button" type="button">View details ↗</button></div>
         </article>
-        <article class="product-card" data-product="DON'T TELL MAMA / Graphic Tee" data-available="XS,S,M,L,XL,2XL">
-          <div class="product-image"><img src="assets/no-rules-tee.png" alt="Don't Tell Mama About No Rules black graphic short-sleeve tee" loading="lazy"><span class="product-tag">DON'T TELL MAMA</span><span class="product-no">NR / 003</span></div>
-          <div class="product-info"><div class="product-title-line"><h3>Graphic Tee</h3><span class="product-code">NR—003</span></div><p class="product-subtitle">Short sleeve · Don't Tell Mama</p><div class="size-label">Choose size</div><div class="size-options" aria-label="Available sizes"></div><button class="add-button" type="button" disabled><span>Select a size</span><span aria-hidden="true">+</span></button></div>
+        <article class="product-card" data-product="DON'T TELL MAMA / Graphic Tee" data-collection="dont-tell-mama" data-style="tee" data-available="XS,S,M,L,XL,2XL">
+          <div class="product-image"><img src="assets/no-rules-tee.png" alt="Don't Tell Mama About No Rules black graphic short-sleeve tee" loading="lazy"><img class="product-image-alt" src="assets/back-print-model.png" alt="Don't Tell Mama About No Rules back print on a model" loading="lazy"><span class="product-tag">DON'T TELL MAMA</span><span class="product-no">NR / 003</span><button class="wishlist-button" type="button" aria-label="Save Don't Tell Mama Graphic Tee" aria-pressed="false">♡</button></div>
+          <div class="product-info"><div class="product-title-line"><h3>Graphic Tee</h3><span class="product-code">NR—003</span></div><p class="product-subtitle">Short sleeve · Don't Tell Mama</p><p class="product-price" aria-live="polite"></p><div class="size-label">Choose size</div><div class="size-options" aria-label="Available sizes"></div><button class="add-button" type="button" disabled><span>Select a size</span><span aria-hidden="true">+</span></button><button class="quick-view-button" type="button">View details ↗</button></div>
         </article>
-        <article class="product-card" data-product="DON'T TELL MAMA / Long Sleeve" data-available="XS,S,M,L,XL,3XL">
-          <div class="product-image"><img src="assets/no-rules-long-sleeve.png" alt="Don't Tell Mama About No Rules black graphic long-sleeve shirt" loading="lazy"><span class="product-tag">DON'T TELL MAMA</span><span class="product-no">NR / 004</span></div>
-          <div class="product-info"><div class="product-title-line"><h3>Long Sleeve</h3><span class="product-code">NR—004</span></div><p class="product-subtitle">Long sleeve · Don't Tell Mama</p><div class="size-label">Choose size</div><div class="size-options" aria-label="Available sizes"></div><button class="add-button" type="button" disabled><span>Select a size</span><span aria-hidden="true">+</span></button></div>
+        <article class="product-card" data-product="DON'T TELL MAMA / Long Sleeve" data-collection="dont-tell-mama" data-style="long-sleeve" data-available="XS,S,M,L,XL,3XL">
+          <div class="product-image"><img src="assets/no-rules-long-sleeve.png" alt="Don't Tell Mama About No Rules black graphic long-sleeve shirt" loading="lazy"><img class="product-image-alt" src="assets/no-rules-model.png" alt="Model wearing the Don't Tell Mama long-sleeve shirt" loading="lazy"><span class="product-tag">DON'T TELL MAMA</span><span class="product-no">NR / 004</span><button class="wishlist-button" type="button" aria-label="Save Don't Tell Mama Long Sleeve" aria-pressed="false">♡</button></div>
+          <div class="product-info"><div class="product-title-line"><h3>Long Sleeve</h3><span class="product-code">NR—004</span></div><p class="product-subtitle">Long sleeve · Don't Tell Mama</p><p class="product-price" aria-live="polite"></p><div class="size-label">Choose size</div><div class="size-options" aria-label="Available sizes"></div><button class="add-button" type="button" disabled><span>Select a size</span><span aria-hidden="true">+</span></button><button class="quick-view-button" type="button">View details ↗</button></div>
         </article>
+        <article class="product-card coming-soon-card" aria-label="Coming soon"><div class="coming-soon-tile"></div><h3>Coming soon</h3></article>
+        <article class="product-card coming-soon-card" aria-label="Coming soon"><div class="coming-soon-tile"></div><h3>Coming soon</h3></article>
+        <article class="product-card coming-soon-card" aria-label="Coming soon"><div class="coming-soon-tile"></div><h3>Coming soon</h3></article>
+        <article class="product-card coming-soon-card" aria-label="Coming soon"><div class="coming-soon-tile"></div><h3>Coming soon</h3></article>
+        <article class="product-card coming-soon-card" aria-label="Coming soon"><div class="coming-soon-tile"></div><h3>Coming soon</h3></article>
+        <article class="product-card coming-soon-card" aria-label="Coming soon"><div class="coming-soon-tile"></div><h3>Coming soon</h3></article>
       </div>
     </section>
 
@@ -300,13 +340,29 @@
       <div><p class="eyebrow">QUESTIONS, COLLABS, OR YOUR NEXT PIECE?</p><h2 class="footer-title">Make your own way. <span>Get in touch.</span></h2></div>
       <div class="contact-links">
         <a class="contact-link" href="https://www.instagram.com/norulesclo._/" target="_blank" rel="noreferrer">Instagram ↗ <span>@norulesclo._</span></a>
+        <a class="contact-link" href="https://www.facebook.com/NoRulesClothingShop" target="_blank" rel="noreferrer">Facebook ↗ <span>No Rules Clothing Shop</span></a>
         <a class="contact-link" href="mailto:norulesclo12@gmail.com">Email ↗ <span>norulesclo12@gmail.com</span></a>
         <a class="contact-link" href="tel:+639096523878">Call / text <span>+63 909 652 3878</span></a>
       </div>
     </footer>
-    <div class="footer-bottom"><span>© <span id="year"></span> NO RULES — LIVE WITHOUT LIMITS</span><span>Independent streetwear · Philippines</span></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> NO RULES — LIVE WITHOUT LIMITS</span><span>Digos, Philippines, 8002</span></div>
   </main>
 
+  <dialog class="product-dialog" id="product-dialog" aria-labelledby="product-dialog-title">
+    <div class="product-dialog-inner">
+      <img class="product-dialog-image" src="" alt="">
+      <div class="product-dialog-info">
+        <button class="product-dialog-close" type="button" aria-label="Close product details">×</button>
+        <p class="eyebrow" id="product-dialog-collection"></p>
+        <h2 id="product-dialog-title"></h2>
+        <p class="product-dialog-description">Original NO RULES streetwear, made for the ride and the everyday.</p>
+        <p class="product-dialog-price" aria-live="polite">Choose a size to see price</p>
+        <p class="size-label">Choose size</p>
+        <div class="size-options" id="product-dialog-sizes" aria-label="Product sizes"></div>
+        <button class="add-button" id="product-dialog-add" type="button" disabled><span>Select a size</span><span aria-hidden="true">+</span></button>
+      </div>
+    </div>
+  </dialog>
   <div class="bag-overlay" aria-hidden="true">
     <aside class="bag-panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
       <div class="bag-head"><h2 id="bag-title">Your bag <span class="bag-count">0</span></h2><button class="close-bag" type="button" aria-label="Close bag">×</button></div>
@@ -317,19 +373,39 @@
 
   <script>
     const sizes = ["XS", "S", "M", "L", "XL", "2XL", "3XL", "4XL"];
+    const priceTable = {
+      "CITY OF CHOI / Graphic Tee": { S: 900, L: 950, XL: 950, "2XL": 1000, "3XL": 1000, "4XL": 1000 },
+      "CITY OF CHOI / Long Sleeve": { XS: 999, S: 999, M: 1099, L: 1099, XL: 1099, "2XL": 1199, "3XL": 1199 },
+      "DON'T TELL MAMA / Graphic Tee": { XS: 900, S: 900, M: 950, L: 950, XL: 950, "2XL": 1000 },
+      "DON'T TELL MAMA / Long Sleeve": { XS: 999, S: 999, M: 1099, L: 1099, XL: 1099, "3XL": 1199 }
+    };
     const bag = [];
+    const wishlist = new Set();
     const overlay = document.querySelector(".bag-overlay");
     const bagButton = document.querySelector(".bag-trigger");
     const closeButton = document.querySelector(".close-bag");
     const bagContents = document.querySelector(".bag-items");
     const orderLink = document.querySelector(".bag-order");
     const counts = document.querySelectorAll(".bag-count");
+    const productCards = [...document.querySelectorAll(".product-card[data-available]")];
+    const productDialog = document.querySelector("#product-dialog");
+    const dialogImage = productDialog.querySelector(".product-dialog-image");
+    const dialogTitle = productDialog.querySelector("#product-dialog-title");
+    const dialogCollection = productDialog.querySelector("#product-dialog-collection");
+    const dialogPrice = productDialog.querySelector(".product-dialog-price");
+    const dialogSizes = productDialog.querySelector("#product-dialog-sizes");
+    const dialogAdd = productDialog.querySelector("#product-dialog-add");
+    const saveCount = document.querySelector("#saved-count");
 
-    document.querySelectorAll(".product-card").forEach(card => {
+    productCards.forEach((card, index) => {
       const available = new Set(card.dataset.available.split(","));
       const sizeList = card.querySelector(".size-options");
       const addButton = card.querySelector(".add-button");
+      const priceOutput = card.querySelector(".product-price");
       let selectedSize = "";
+      let selectedPrice = 0;
+      card.dataset.featuredOrder = String(index);
+      card.dataset.sortPrice = String(Math.min(...Object.values(priceTable[card.dataset.product])));
 
       sizes.forEach(size => {
         const option = document.createElement("button");
@@ -341,7 +417,9 @@
         option.setAttribute("aria-pressed", "false");
         option.addEventListener("click", () => {
           selectedSize = size;
+          selectedPrice = priceTable[card.dataset.product][size];
           sizeList.querySelectorAll(".size-option").forEach(button => button.setAttribute("aria-pressed", String(button === option)));
+          priceOutput.textContent = `₱${selectedPrice.toLocaleString("en-PH")}`;
           addButton.disabled = false;
           addButton.firstElementChild.textContent = `Add size ${size}`;
         });
@@ -350,11 +428,90 @@
 
       addButton.addEventListener("click", () => {
         if (!selectedSize) return;
-        bag.push({ product: card.dataset.product, size: selectedSize });
+        bag.push({ product: card.dataset.product, size: selectedSize, price: selectedPrice });
         renderBag();
         addButton.firstElementChild.textContent = "Added to bag";
         window.setTimeout(() => { addButton.firstElementChild.textContent = `Add size ${selectedSize}`; }, 1100);
       });
+
+      const saveButton = card.querySelector(".wishlist-button");
+      saveButton.addEventListener("click", () => {
+        const saved = wishlist.has(card.dataset.product);
+        if (saved) wishlist.delete(card.dataset.product);
+        else wishlist.add(card.dataset.product);
+        saveButton.setAttribute("aria-pressed", String(!saved));
+        saveButton.textContent = saved ? "♡" : "♥";
+        saveCount.textContent = wishlist.size ? `${wishlist.size} saved` : "";
+      });
+
+      card.querySelector(".quick-view-button").addEventListener("click", () => {
+        const image = card.querySelector(".product-image > img:not(.product-image-alt)");
+        dialogImage.src = image.src;
+        dialogImage.alt = image.alt;
+        dialogCollection.textContent = card.dataset.collection === "city-choi" ? "CITY OF CHOI" : "DON'T TELL MAMA";
+        dialogTitle.textContent = `${dialogCollection.textContent} — ${card.querySelector("h3").textContent}`;
+        dialogPrice.textContent = selectedPrice ? `₱${selectedPrice.toLocaleString("en-PH")}` : "Choose a size to see price";
+        dialogSizes.replaceChildren();
+        sizeList.querySelectorAll(".size-option").forEach(cardOption => {
+          const option = cardOption.cloneNode(true);
+          option.addEventListener("click", () => {
+            cardOption.click();
+            dialogSizes.querySelectorAll(".size-option").forEach(button => button.setAttribute("aria-pressed", String(button === option)));
+            dialogPrice.textContent = priceOutput.textContent;
+            dialogAdd.disabled = false;
+            dialogAdd.firstElementChild.textContent = `Add size ${cardOption.textContent}`;
+          });
+          dialogSizes.append(option);
+        });
+        dialogAdd.disabled = !selectedSize;
+        dialogAdd.firstElementChild.textContent = selectedSize ? `Add size ${selectedSize}` : "Select a size";
+        dialogAdd.onclick = () => addButton.click();
+        productDialog.showModal();
+      });
+    });
+
+    productDialog.querySelector(".product-dialog-close").addEventListener("click", () => productDialog.close());
+    productDialog.addEventListener("click", event => {
+      if (event.target === productDialog) productDialog.close();
+    });
+
+    const catalogSearch = document.querySelector("#catalog-search");
+    const collectionFilter = document.querySelector("#collection-filter");
+    const styleFilter = document.querySelector("#style-filter");
+    const sortProducts = document.querySelector("#sort-products");
+    const productGrid = document.querySelector(".product-grid");
+    const comingSoonCards = [...productGrid.querySelectorAll(".coming-soon-card")];
+    const resultsCount = document.querySelector("#results-count");
+
+    function applyCatalogFilters() {
+      const query = catalogSearch.value.trim().toLowerCase();
+      const visibleCards = productCards.filter(card => {
+        const matchesCollection = !collectionFilter.value || card.dataset.collection === collectionFilter.value;
+        const matchesStyle = !styleFilter.value || card.dataset.style === styleFilter.value;
+        const matchesQuery = !query || card.innerText.toLowerCase().includes(query);
+        card.hidden = !(matchesCollection && matchesStyle && matchesQuery);
+        return !card.hidden;
+      });
+      const sortValue = sortProducts.value;
+      visibleCards.sort((a, b) => {
+        if (sortValue === "price-low") return Number(a.dataset.sortPrice) - Number(b.dataset.sortPrice);
+        if (sortValue === "price-high") return Number(b.dataset.sortPrice) - Number(a.dataset.sortPrice);
+        if (sortValue === "name") return a.dataset.product.localeCompare(b.dataset.product);
+        return Number(a.dataset.featuredOrder) - Number(b.dataset.featuredOrder);
+      });
+      [...productCards.filter(card => card.hidden), ...visibleCards, ...comingSoonCards].forEach(card => productGrid.append(card));
+      resultsCount.textContent = `${visibleCards.length} ${visibleCards.length === 1 ? "piece" : "pieces"} available`;
+    }
+
+    [catalogSearch, collectionFilter, styleFilter, sortProducts].forEach(control => {
+      control.addEventListener(control === catalogSearch ? "input" : "change", applyCatalogFilters);
+    });
+    document.querySelector("#reset-filters").addEventListener("click", () => {
+      catalogSearch.value = "";
+      collectionFilter.value = "";
+      styleFilter.value = "";
+      sortProducts.value = "featured";
+      applyCatalogFilters();
     });
 
     function escapeHTML(value) {
@@ -375,7 +532,7 @@
 
       bagContents.innerHTML = bag.map((item, index) => `
         <div class="bag-item">
-          <div><strong>${escapeHTML(item.product)}</strong><small>Size ${escapeHTML(item.size)}</small></div>
+          <div><strong>${escapeHTML(item.product)}</strong><small>Size ${escapeHTML(item.size)} · ₱${item.price.toLocaleString("en-PH")}</small></div>
           <button class="remove-item" type="button" data-index="${index}" aria-label="Remove ${escapeHTML(item.product)}, size ${escapeHTML(item.size)}">Remove</button>
         </div>
       `).join("");
@@ -385,7 +542,7 @@
           renderBag();
         });
       });
-      const orderBody = bag.map((item, index) => `${index + 1}. ${item.product} — size ${item.size}`).join("\n");
+      const orderBody = bag.map((item, index) => `${index + 1}. ${item.product} — size ${item.size} — ₱${item.price.toLocaleString("en-PH")}`).join("\n");
       const message = `Hi NO RULES! I'd like to ask about:\n${orderBody}\n\nPlease let me know availability and order details.`;
       orderLink.href = `mailto:norulesclo12@gmail.com?subject=NO%20RULES%20order%20inquiry&body=${encodeURIComponent(message)}`;
       orderLink.setAttribute("aria-disabled", "false");
@@ -416,6 +573,34 @@
     });
     nav.addEventListener("mouseleave", () => { nav.dataset.active = "drop"; });
     document.querySelector("#year").textContent = String(new Date().getFullYear());
+
+    (() => {
+      const welcomeDialog = document.querySelector("#welcome-dialog");
+      const closeWelcome = () => {
+        welcomeDialog.close();
+        sessionStorage.setItem("nr-welcome-seen", "true");
+      };
+      if (!sessionStorage.getItem("nr-welcome-seen")) {
+        window.setTimeout(() => welcomeDialog.showModal(), 450);
+      }
+      welcomeDialog.querySelector(".welcome-close").addEventListener("click", closeWelcome);
+      welcomeDialog.addEventListener("click", event => {
+        if (event.target === welcomeDialog) closeWelcome();
+      });
+
+      const header = document.querySelector(".site-header");
+      const menuToggle = header.querySelector(".menu-toggle");
+      const setMenuOpen = open => {
+        header.classList.toggle("menu-open", open);
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      };
+      menuToggle.addEventListener("click", () => setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true"));
+      header.querySelectorAll(".nav-pill a").forEach(link => link.addEventListener("click", () => setMenuOpen(false)));
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape") setMenuOpen(false);
+      });
+    })();
   </script>
 </body>
 </html>
